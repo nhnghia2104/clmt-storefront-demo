@@ -6,6 +6,11 @@ A compact, responsive product page for a fictional home-goods shop. The featured
 
 The live site is published with GitHub Pages after a successful push to the main branch.
 
+## Product documentation
+
+- [Morrow storefront Wiki](https://wiki.columbusmantech.dev/projects/ai-coding-agent-demo) describes the customer journey, screen controls, and business rules.
+- [Shopping Bag Drawer](https://wiki.columbusmantech.dev/projects/45062d4c-211e-4ffb-a615-39c4fc934953/documents/3c71e6a8-8566-4035-bff3-e92ff4e170c2) covers the bag title, item count, quantity controls, and checkout handoff.
+
 ## Local development
 
 Requires Node.js 22 or later. The site has no runtime dependencies. Open index.html with any static file server. Run npm run check for a JavaScript syntax check.
