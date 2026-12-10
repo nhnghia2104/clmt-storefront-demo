@@ -24,7 +24,14 @@ const icon = (name, size = 20) => {
 const money = (amount) => `${amount.toLocaleString()} CR`;
 const mission = () => MISSIONS.find((item) => item.id === game.missionId);
 const setGame = (next, message) => { game = next; saveGame(game); render(); if (message) showToast(message); };
-function showToast(message) { clearTimeout(toastTimer); toast.textContent = message; toast.classList.add('is-visible'); toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400); }
+function showToast(message) {
+  clearTimeout(toastTimer); toast.textContent = message; toast.classList.add('is-visible'); toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+  if (game.sound && globalThis.AudioContext) {
+    const context = new AudioContext(); const oscillator = context.createOscillator(); const gain = context.createGain();
+    oscillator.type = 'sine'; oscillator.frequency.value = 660; gain.gain.setValueAtTime(.035, context.currentTime); gain.gain.exponentialRampToValueAtTime(.001, context.currentTime + .11);
+    oscillator.connect(gain); gain.connect(context.destination); oscillator.start(); oscillator.stop(context.currentTime + .11); oscillator.onended = () => context.close();
+  }
+}
 function shell(content, current = '') {
   return `<header class="topbar"><a class="brand" href="#home" data-action="home" aria-label="Starfall Courier home"><span class="brand-mark">${icon('star', 18)}</span><span>STARFALL <i>COURIER</i></span></a><div class="topbar-right"><span class="credit-pill">${icon('star', 15)} ${money(game.credits)}</span><button class="icon-button" data-action="settings" aria-label="Open settings" title="Settings">${icon('sound')}</button>${current === 'flight' ? `<button class="icon-button" data-action="pause" aria-label="Pause mission" title="Pause">${icon('pause')}</button>` : ''}</div></header><section class="page-content">${content}</section><footer class="footerline"><span>DEEP SPACE DELIVERY SERVICE</span><span>BUILD 01.04 · LOCAL FLIGHT RECORDER</span></footer>`;
 }
@@ -52,7 +59,7 @@ function renderHangar() {
 }
 function renderResult() {
   const m = mission();
-  const delivered = game.completed.includes(game.missionId);
+  const delivered = game.lastOutcome === 'delivered';
   return shell(`<div class="result-wrap"><div class="result-art ${delivered ? 'success' : 'failure'}"><div class="result-ring ring-one"></div><div class="result-ring ring-two"></div><div class="result-icon">${delivered ? icon('box',38) : icon('shield',38)}</div><span>${delivered ? 'PARCEL RECEIVED' : 'SIGNAL LOST'}</span></div><div class="result-copy"><span class="eyebrow">FLIGHT RECORDER · ${m.sector}</span><h1>${delivered ? 'A delivery <em>made.</em>' : 'The stars can <em>wait.</em>'}</h1><p>${delivered ? `You brought ${m.cargo.toLowerCase()} home to the relay. Someone’s day just got a little easier.` : 'The hull gave out before the beacon. Your ship was recovered, but the contract remains open.'}</p><div class="result-stats"><div><span>CONTRACT</span><b>${m.title}</b></div><div><span>REWARD</span><b class="${delivered ? 'mint-text' : ''}">${delivered ? `+${money(m.reward + game.cargoFound * 25)}` : '0 CR'}</b></div><div><span>TURNS</span><b>${String(game.turn - 1).padStart(2,'0')}</b></div><div><span>CARGO SCANNED</span><b>${game.cargoFound}</b></div></div><div class="result-actions"><button class="button button-primary button-large" data-action="hangar">Visit ship hangar ${icon('arrow')}</button><button class="button button-quiet button-large" data-action="board">Choose another route</button></div></div></div>`, 'result');
 }
 function renderSettings() {
@@ -93,7 +100,7 @@ function handleAction(target) {
 }
 root.addEventListener('click', (event) => handleAction(event.target));
 pauseDialog.addEventListener('close', () => {
-  if (pauseDialog.returnValue === 'quit') setGame({ ...game, screen: 'result', hull: Math.max(1, game.hull - 1), streak: 0 }, 'Mission abandoned. The flight recorder kept your progress.');
+  if (pauseDialog.returnValue === 'quit') setGame({ ...game, screen: 'result', hull: Math.max(1, game.hull - 1), streak: 0, lastOutcome: 'abandoned' }, 'Mission abandoned. The flight recorder kept your progress.');
   else root.querySelector('[data-action="pause"]')?.focus();
 });
 document.addEventListener('keydown', (event) => {

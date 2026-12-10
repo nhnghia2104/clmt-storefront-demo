@@ -11,7 +11,7 @@ export function createGame() {
     screen: 'home', pilot: 'Rookie', credits: 240, hull: 100, maxHull: 100,
     fuel: 8, maxFuel: 8, shield: 3, maxShield: 3, weapon: 1, scan: 1,
     completed: [], deliveries: 0, streak: 0, missionId: null, turn: 1,
-    cargoFound: 0, enemyHp: 0, paused: false, sound: false, reducedMotion: false
+    cargoFound: 0, enemyHp: 0, lastOutcome: null, paused: false, sound: false, reducedMotion: false
   };
 }
 
@@ -37,7 +37,7 @@ export function saveGame(game, storage = globalThis.localStorage) {
 export function beginMission(game, missionId) {
   if (!MISSIONS.some((mission) => mission.id === missionId)) throw new Error('Unknown route');
   const mission = MISSIONS.find((item) => item.id === missionId);
-  return { ...game, screen: 'flight', missionId, turn: 1, cargoFound: 0, enemyHp: mission.danger, paused: false };
+  return { ...game, screen: 'flight', missionId, turn: 1, cargoFound: 0, enemyHp: mission.danger, lastOutcome: null, paused: false };
 }
 
 export function takeTurn(game, action) {
@@ -54,9 +54,9 @@ export function takeTurn(game, action) {
   const absorbed = Math.min(shield, Math.ceil(hit / 15));
   const hull = Math.max(0, game.hull - Math.max(0, hit - absorbed * 15));
   const next = { ...game, fuel, shield: shield - absorbed, hull, enemyHp, turn: game.turn + 1 };
-  if (hull <= 0 || (fuel <= 0 && action === 'move')) return { game: { ...next, screen: 'result', streak: 0 }, event: 'failed' };
-  if (action === 'move' && next.turn > (mission.danger + 2) * 2 + 1) return { game: { ...next, screen: 'result', streak: 0 }, event: 'failed' };
-  if (action === 'move' && next.turn >= mission.danger + 2) return { game: { ...next, screen: 'result', credits: next.credits + mission.reward + next.cargoFound * 25, deliveries: next.deliveries + 1, completed: [...new Set([...next.completed, mission.id])], streak: next.streak + 1, hull: Math.min(next.maxHull, hull + 12), fuel: Math.min(next.maxFuel, fuel + 2), screen: 'result' }, event: 'delivered' };
+  if (hull <= 0 || (fuel <= 0 && action === 'move')) return { game: { ...next, screen: 'result', streak: 0, lastOutcome: 'failed' }, event: 'failed' };
+  if (action === 'move' && next.turn > (mission.danger + 2) * 2 + 1) return { game: { ...next, screen: 'result', streak: 0, lastOutcome: 'failed' }, event: 'failed' };
+  if (action === 'move' && next.turn >= mission.danger + 2) return { game: { ...next, screen: 'result', credits: next.credits + mission.reward + next.cargoFound * 25, deliveries: next.deliveries + 1, completed: [...new Set([...next.completed, mission.id])], streak: next.streak + 1, hull: Math.min(next.maxHull, hull + 12), fuel: Math.min(next.maxFuel, fuel + 2), lastOutcome: 'delivered', screen: 'result' }, event: 'delivered' };
   return { game: next, event: action === 'fire' ? (enemyHp === 0 ? 'cleared' : 'fired') : action };
 }
 
