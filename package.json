@@ -1,9 +1,9 @@
 {
-  "name": "clmt-space-courier-demo",
+  "name": "clmt-storefront-demo",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "check": "node --check src/main.js"
   }
 }

@@ -1,37 +1,19 @@
-# Starfall Courier
+# Morrow Storefront Demo
 
-A tiny turn-based space-courier game built as a multi-screen web demo. Choose a
-delivery contract, scan for cargo, manage hull/fuel/shields, earn credits, and
-upgrade your ship in the hangar. Progress saves in the browser's local storage.
+A compact, responsive product page for a fictional home-goods shop. The featured Angle No. 02 lamp has finish selection, a persistent shopping bag, quantity controls, and a clearly marked demo checkout. No payment is processed and no customer details are collected.
 
-## Play
+## Preview
 
-The live demo is published by GitHub Pages after a successful push to `main`.
-
-## Screens
-
-- **Home:** set a pilot callsign, start or continue a flight, and open settings.
-- **Route board:** compare distance, cargo, danger, and contract reward.
-- **Flight:** use Move, Scan, Recharge, and Pulse Fire; keyboard shortcuts are
-  shown beside each action.
-- **Flight recorder:** review the result and route back to the board or hangar.
-- **Ship hangar:** spend credits on hull, engine, shield, and weapon upgrades.
-- **Settings:** toggle sound and reduced motion, or reset the local campaign.
+The live site is published with GitHub Pages after a successful push to the main branch.
 
 ## Local development
 
-Requires Node.js 22 or later. No runtime packages are needed.
-
-```sh
-npm test
-```
-
-Open `index.html` in a local static server for the full UI. The project has no
-backend and stores pilot progress only in the browser where it was played.
+Requires Node.js 22 or later. The site has no runtime dependencies. Open index.html with any static file server. Run npm run check for a JavaScript syntax check.
 
 ## CI/CD
 
-`.github/workflows/pages.yml` runs JavaScript syntax checks and game-logic tests
-for pull requests and pushes. A passing push to `main` deploys the static files
-to GitHub Pages. GitHub Pages serves the site publicly; do not commit secrets
-or private company material to this demo repository.
+The workflow in .github/workflows/storefront.yml checks the JavaScript and required static assets on pull requests and pushes. A passing push to main deploys the static site to GitHub Pages.
+
+## Product image
+
+The product photograph is served locally from assets/angle-lamp.jpg. It is used as a visual placeholder for the fictional product.

@@ -3,30 +3,85 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0b1020">
-    <meta name="description" content="A tiny tactical space-courier game. Plan a route, dodge the debris, and bring the cargo home.">
-    <title>Starfall Courier — a tiny space odyssey</title>
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="Angle No. 02 by Morrow. A considered task lamp for slower evenings and clearer thinking.">
+    <title>Morrow — Angle No. 02</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/angle-lamp.jpg" as="image" fetchpriority="high">
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="src/main.js"></script>
   </head>
   <body>
-    <div class="starfield" aria-hidden="true"></div>
-    <main id="app" class="app-shell" aria-live="polite"></main>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <dialog id="pause-dialog" class="dialog-card">
-      <form method="dialog" class="dialog-content">
-        <span class="eyebrow">FLIGHT CONTROL</span>
-        <h2>Take a breather?</h2>
-        <p>Your current route is saved automatically.</p>
-        <div class="dialog-actions">
-          <button class="button button-primary" value="resume">Resume flight</button>
-          <button class="button button-quiet" value="quit">Abandon mission</button>
+    <div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS OVER $75</div>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Morrow home">morrow<span>.</span></a>
+      <p class="header-note">OBJECTS FOR SLOWER DAYS</p>
+      <button class="bag-trigger" id="open-bag" type="button" aria-label="Open shopping bag">
+        <span>Bag</span><span class="bag-count" id="bag-count" hidden>0</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="product-page" aria-labelledby="product-title">
+        <div class="product-visual">
+          <img src="assets/angle-lamp.jpg" alt="Sculptural graphite Angle task lamp against a soft white backdrop" fetchpriority="high">
+          <div class="image-label"><span>STUDIO OBJECTS</span><span>01 / 01</span></div>
+          <span class="image-stamp">FORM<br>FOLLOWS<br>FEELING</span>
         </div>
-      </form>
+
+        <div class="product-info">
+          <div class="product-kicker"><span>LIGHTING</span><span class="kicker-divider">/</span><span>TABLE LAMPS</span></div>
+          <div class="availability"><i></i> IN STOCK · SHIPS IN 2 DAYS</div>
+          <h1 id="product-title">Angle<br><em>No. 02</em></h1>
+          <p class="product-subtitle">Good light, exactly where you need it.</p>
+
+          <div class="price-line"><strong>$148</strong><span>USD</span><span class="rating"><b aria-hidden="true">★★★★★</b> 4.9 <span>(86)</span></span></div>
+          <p class="product-description">A quiet, adjustable lamp in powder-coated aluminum. Made for the last page, the first coffee, and everything in between.</p>
+
+          <div class="finish-row">
+            <div class="finish-label"><span>FINISH</span><strong id="finish-name">Ink</strong></div>
+            <div class="finish-options" role="group" aria-label="Choose a lamp finish">
+              <button class="finish-swatch oat" type="button" data-finish="Oat" aria-label="Oat finish" aria-pressed="false"></button>
+              <button class="finish-swatch olive" type="button" data-finish="Olive" aria-label="Olive finish" aria-pressed="false"></button>
+              <button class="finish-swatch ink is-selected" type="button" data-finish="Ink" aria-label="Ink finish" aria-pressed="true"></button>
+            </div>
+          </div>
+
+          <button class="add-button" id="add-to-bag" type="button">
+            <span>Add to bag</span><span>$148 <i aria-hidden="true">↗</i></span>
+          </button>
+          <div class="delivery-note"><span aria-hidden="true">↗</span><span>Free delivery · 30-day returns</span></div>
+
+          <details class="product-details">
+            <summary><span>Details & care</span><span aria-hidden="true">+</span></summary>
+            <div class="details-copy">
+              <p>Solid aluminum body with a soft-touch powder coat. Adjustable shade, weighted base, and a warm 2700K LED bulb included.</p>
+              <dl><div><dt>HEIGHT</dt><dd>42 cm</dd></div><div><dt>CORD</dt><dd>2 m woven cotton</dd></div><div><dt>MADE</dt><dd>Designed in Copenhagen</dd></div></dl>
+            </div>
+          </details>
+
+          <p class="product-footnote">Thoughtfully made. Meant to stay.</p>
+        </div>
+      </section>
+
+      <section class="closing-note" aria-label="Morrow design note">
+        <span class="closing-mark" aria-hidden="true">m.</span>
+        <p>Less, but better.<br><em>For the spaces we return to.</em></p>
+        <span class="closing-index">MORROW OBJECTS · 2026</span>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="wordmark wordmark-small" href="#top">morrow<span>.</span></a><span>Made for the everyday, kept for a long time.</span><span>© MORROW STUDIO</span></footer>
+
+    <dialog class="bag-dialog" id="bag-dialog" aria-labelledby="bag-title">
+      <div class="bag-panel">
+        <header class="bag-header">
+          <div><span class="dialog-kicker">MORROW OBJECTS</span><h2 id="bag-title">Your bag <span id="bag-heading-count">(0)</span></h2></div>
+          <button class="close-button" id="close-bag" type="button" aria-label="Close shopping bag">×</button>
+        </header>
+        <div id="bag-content" class="bag-content"></div>
+      </div>
     </dialog>
+    <p id="live-message" class="visually-hidden" role="status" aria-live="polite"></p>
   </body>
 </html>
