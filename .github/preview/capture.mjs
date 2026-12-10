@@ -30,13 +30,16 @@ try {
     });
     await page.goto('http://storefront.test/');
     await page.getByRole('heading', { level: 1 }).waitFor();
-    await page.screenshot({ path: `screenshots/${label}.png`, fullPage: true });
+    await page.screenshot({ path: `screenshots/${label}.png`, fullPage: true, animations: 'disabled' });
     await page.locator('#add-to-bag').click();
     await page.locator('#bag-dialog[open]').waitFor();
     await page.locator('#checkout').waitFor();
-    if (label === 'desktop') await page.screenshot({ path: 'screenshots/bag.png' });
+    await page.screenshot({ path: `screenshots/${label}-bag.png`, animations: 'disabled' });
     await page.locator('#checkout').click();
     await page.getByRole('button', { name: 'Back to the shop' }).waitFor();
+    if (label === 'desktop') {
+      await page.screenshot({ path: 'screenshots/checkout.png', animations: 'disabled' });
+    }
     if (errors.length) throw new Error(errors.join('\n'));
     await context.close();
   }
